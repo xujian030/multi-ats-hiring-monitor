@@ -1,0 +1,52 @@
+{
+  "actorSpecification": 1,
+  "name": "multi-ats-hiring-intent-monitor",
+  "title": "Multi-ATS Hiring Intent & Tech Stack Monitor (Greenhouse, Lever, Ashby)",
+  "description": "Fast, browserless, proxy-free monitor for Greenhouse, Lever, and Ashby public ATS JSON APIs. Extracts open jobs, compensation, B2B hiring intent signals (AI/LLM, Enterprise Sales, SOC2/Security, Expansion), and tech stack fingerprints. Built for RevOps, B2B Sales Intelligence, VC Sourcing, and MCP AI Agents.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Hiring Intent & Tech Stack Jobs",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "ats",
+              "company_slug",
+              "title",
+              "department",
+              "location",
+              "published_at",
+              "salary_range",
+              "hiring_intent_signals",
+              "tech_stack",
+              "url"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "ats": { "label": "ATS", "format": "text" },
+              "company_slug": { "label": "Company", "format": "text" },
+              "title": { "label": "Job Title", "format": "text" },
+              "department": { "label": "Department", "format": "text" },
+              "location": { "label": "Location", "format": "text" },
+              "published_at": { "label": "Published At", "format": "date" },
+              "salary_range": { "label": "Salary", "format": "text" },
+              "hiring_intent_signals": { "label": "Intent Signals", "format": "array" },
+              "tech_stack": { "label": "Tech Stack", "format": "array" },
+              "url": { "label": "Job URL", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Multi-ATS Hiring Intent & Tech Stack Monitor Input",
+  "description": "Monitor Greenhouse, Lever, and Ashby job boards directly via public JSON APIs with automatic hiring intent classification and tech stack detection.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companies": {
+      "title": "Target Companies (ATS:Slug)",
+      "type": "array",
+      "description": "List of company ATS boards to monitor in the format 'greenhouse:<slug>', 'lever:<slug>', or 'ashby:<slug>'. Example: ['greenhouse:stripe', 'greenhouse:anthropic', 'lever:palantir', 'ashby:openai'].",
+      "editor": "stringList",
+      "prefill": [
+        "greenhouse:stripe",
+        "greenhouse:anthropic",
+        "lever:palantir",
+        "ashby:openai"
+      ],
+      "default": [
+        "greenhouse:stripe",
+        "greenhouse:anthropic",
+        "lever:palantir",
+        "ashby:openai"
+      ]
+    },
+    "keywords": {
+      "title": "Keyword Filter (Optional)",
+      "type": "array",
+      "description": "Optional case-insensitive keywords to filter jobs (matches title, department, or description). Leave empty to return all jobs.",
+      "editor": "stringList",
+      "default": []
+    },
+    "detect_tech_stack": {
+      "title": "Detect Tech Stack",
+      "type": "boolean",
+      "description": "When enabled, scans each job description for 40+ modern engineering, AI/ML, cloud, and data stack technologies.",
+      "default": true
+    },
+    "max_jobs_per_company": {
+      "title": "Max Jobs Per Company",
+      "type": "integer",
+      "description": "Maximum number of matched jobs to collect per company (0 means unlimited).",
+      "default": 50,
+      "minimum": 0,
+      "maximum": 5000
+    }
+  },
+  "required": ["companies"]
+}
