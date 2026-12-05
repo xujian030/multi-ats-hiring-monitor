@@ -1,0 +1,2 @@
+# Official Apify SDK for Python (gracefully falls back to stdlib when running locally without SDK)
+apify>=2.0.0,<4.0.0
